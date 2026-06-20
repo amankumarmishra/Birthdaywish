@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>✨ Birthday Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen" role="alert" aria-live="polite">
+    <div class="loader-content">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-inner"></div>
+      <p class="loader-text" aria-label="Loading birthday adventure">Preparing Your Adventure</p>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <div id="three-container" aria-hidden="true"></div>
+
+    <div id="ui-overlay" class="ui-overlay">
+      <div id="stage-indicator" class="stage-indicator" aria-live="polite">
+        <div class="stage-dot active" data-stage="0" aria-label="Stage 0"></div>
+        <div class="stage-dot" data-stage="1" aria-label="Stage 1"></div>
+        <div class="stage-dot" data-stage="2" aria-label="Stage 2"></div>
+        <div class="stage-dot" data-stage="3" aria-label="Stage 3"></div>
+        <div class="stage-dot" data-stage="4" aria-label="Stage 4"></div>
+        <div class="stage-dot" data-stage="5" aria-label="Stage 5"></div>
+        <div class="stage-dot" data-stage="6" aria-label="Stage 6"></div>
+        <div class="stage-dot" data-stage="7" aria-label="Finale"></div>
+      </div>
+
+      <button id="music-toggle" class="music-toggle" aria-label="Toggle background music" title="Toggle Music">
+        <span class="music-icon">♪</span>
+      </button>
+      <button id="skip-btn" class="skip-btn hidden" aria-label="Skip current stage">Skip →</button>
+    </div>
+
+    <!-- Stage 0: Cinematic Intro -->
+    <div id="stage-0" class="stage active" role="dialog" aria-modal="true" aria-label="Cinematic Introduction">
+      <div class="stage-content intro-content">
+        <h1 class="intro-title" id="intro-title">Someone prepared something special for you...</h1>
+        <button class="btn-glow begin-btn" id="begin-btn" aria-label="Begin the Adventure">Begin the Adventure</button>
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-text">Are you ready?</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 1: Catch the Shooting Stars -->
+    <div id="stage-1" class="stage" role="dialog" aria-modal="true" aria-label="Catch the Shooting Stars" hidden>
+      <div class="stage-content">
+        <h2 class="stage-title">Catch the Shooting Stars</h2>
+        <p class="stage-subtitle">Move your mouse to catch falling stars and fill the birthday magic!</p>
+        <div class="star-catch-hud">
+          <div class="star-score">⭐ <span id="score-display">0</span> / <span id="score-target">20</span></div>
+          <div class="star-meter-bg">
+            <div class="star-meter-fill" id="meter-fill"></div>
+          </div>
+        </div>
+        <div class="hint-text" id="hint-text-1">Move to catch stars! Avoid dark comets! 🌟</div>
+        <button class="btn-glow back-btn" data-target="stage-0" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 2: Memory Match -->
+    <div id="stage-2" class="stage" role="dialog" aria-modal="true" aria-label="Memory Match Challenge" hidden>
+      <div class="stage-content memory-stage">
+        <h2 class="stage-title">Memory Match</h2>
+        <p class="stage-subtitle">Find all matching pairs!</p>
+        <div class="memory-stats">
+          <span id="match-count">Pairs: 0/6</span>
+          <span id="flip-count">Flips: 0</span>
+        </div>
+        <div class="memory-grid" id="memory-grid" role="grid" aria-label="Memory card game"></div>
+        <button class="btn-glow back-btn" data-target="stage-1" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 3: Pop the Balloons -->
+    <div id="stage-3" class="stage" role="dialog" aria-modal="true" aria-label="Pop the Birthday Balloons" hidden>
+      <div class="stage-content">
+        <h2 class="stage-title">🎈 Pop the Balloons!</h2>
+        <p class="stage-subtitle">Tap the balloons to pop them before they float away!</p>
+        <div class="balloon-hud">
+          <span>Score: <span id="balloon-score">0</span>/<span id="balloon-target">15</span></span>
+          <span>Time: <span id="balloon-timer">30</span>s</span>
+        </div>
+        <div class="balloon-area" id="balloon-area" role="application" aria-label="Balloon popping game">
+          <div class="balloon-area-bg"></div>
+          <div class="balloon-message" id="balloon-message" aria-live="polite"></div>
+          <button id="balloon-start-btn" class="btn-glow pulse-btn balloon-start-btn">🎈 Start Popping!</button>
+          <div class="balloon-complete hidden" id="balloon-complete">
+            <div class="complete-icon">🎉</div>
+            <div class="complete-text">All balloons popped!</div>
+          </div>
+        </div>
+        <div class="balloon-hint" id="balloon-hint">Tap the balloons to pop them! Watch out for golden ones!</div>
+        <button class="btn-glow back-btn" data-target="stage-2" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 4: Mini Game -->
+    <div id="stage-4" class="stage" role="dialog" aria-modal="true" aria-label="Birthday Mini Game" hidden>
+      <div class="stage-content game-stage">
+        <h2 class="stage-title">🎁 Catch the Gifts!</h2>
+        <p class="stage-subtitle">Catch falling gifts before they hit the ground!</p>
+        <div class="game-hud">
+          <span>Score: <span id="game-score">0</span></span>
+          <span>Time: <span id="game-timer">30</span>s</span>
+          <span>Target: <span id="game-target">150</span></span>
+        </div>
+        <div class="game-canvas-wrapper">
+          <canvas id="game-canvas" width="400" height="500" aria-label="Catch the gifts game"></canvas>
+        </div>
+        <button id="game-start-btn" class="btn-glow pulse-btn" aria-label="Start Game">Start Game</button>
+        <button class="btn-glow back-btn" data-target="stage-3" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 5: Quiz -->
+    <div id="stage-5" class="stage" role="dialog" aria-modal="true" aria-label="Birthday Quiz" hidden>
+      <div class="stage-content quiz-stage">
+        <h2 class="stage-title">🎉 Birthday Quiz!</h2>
+        <p class="stage-subtitle" id="quiz-question-text">Answer the questions!</p>
+        <div class="quiz-progress">
+          <span>Question <span id="quiz-current">1</span>/<span id="quiz-total">5</span></span>
+          <div class="quiz-bar"><div class="quiz-fill" id="quiz-fill"></div></div>
+        </div>
+        <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz answers"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <button class="btn-glow back-btn" data-target="stage-4" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 6: Dream Wishes -->
+    <div id="stage-6" class="stage" role="dialog" aria-modal="true" aria-label="Dream Wishes" hidden>
+      <div class="stage-content wishes-stage">
+        <h2 class="stage-title">✨ Dream Wishes</h2>
+        <p class="stage-subtitle">Choose your dreams to personalize the finale!</p>
+        <div class="wish-section">
+          <h3>Dream Destination</h3>
+          <div class="wish-options" id="wish-destination" role="radiogroup" aria-label="Choose destination">
+            <button class="wish-btn" data-value="beach" aria-label="Tropical Beach">🏖️ Beach</button>
+            <button class="wish-btn" data-value="mountains" aria-label="Mountain Peaks">🏔️ Mountains</button>
+            <button class="wish-btn" data-value="space" aria-label="Outer Space">🚀 Space</button>
+            <button class="wish-btn" data-value="castle" aria-label="Magic Castle">🏰 Castle</button>
+            <button class="wish-btn" data-value="quiet-city" aria-label="Quiet City">🌆 Quiet City</button>
+          </div>
+        </div>
+        <div class="wish-section">
+          <h3>Dream Adventure</h3>
+          <div class="wish-options" id="wish-adventure" role="radiogroup" aria-label="Choose adventure">
+            <button class="wish-btn" data-value="fly" aria-label="Fly like a bird">🦅 Fly</button>
+            <button class="wish-btn" data-value="explore" aria-label="Explore ruins">🗺️ Explore</button>
+            <button class="wish-btn" data-value="swim" aria-label="Swim with dolphins">🐬 Swim</button>
+            <button class="wish-btn" data-value="party" aria-label="Epic party">🎊 Party</button>
+          </div>
+        </div>
+        <div class="wish-section">
+          <h3>Dream Superpower</h3>
+          <div class="wish-options" id="wish-power" role="radiogroup" aria-label="Choose superpower">
+            <button class="wish-btn" data-value="invisibility" aria-label="Invisibility">👻 Invisibility</button>
+            <button class="wish-btn" data-value="time" aria-label="Time travel">⏰ Time Travel</button>
+            <button class="wish-btn" data-value="teleport" aria-label="Teleportation">⚡ Teleport</button>
+            <button class="wish-btn" data-value="heal" aria-label="Healing power">💚 Heal</button>
+          </div>
+        </div>
+        <button id="wish-reveal-btn" class="btn-glow pulse-btn" aria-label="Reveal Finale">✨ Reveal the Finale!</button>
+        <button class="btn-glow back-btn" data-target="stage-2" aria-label="Go back">← Back</button>
+      </div>
+    </div>
+
+    <!-- Stage 7: Grand Finale -->
+    <div id="stage-7" class="stage finale-stage" role="dialog" aria-modal="true" aria-label="Grand Finale" hidden>
+      <div class="finale-overlay"></div>
+      <div class="finale-content">
+        <div class="finale-text-container" id="finale-text-container">
+          <h1 class="finale-main-title" id="finale-title">HAPPY BIRTHDAY ADITI</h1>
+          <div class="finale-messages" id="finale-messages">
+            <p class="finale-msg" data-delay="500">You are amazing.</p>
+            <p class="finale-msg" data-delay="2500">You are appreciated.</p>
+            <p class="finale-msg" data-delay="4500">You deserve all the happiness, success, and unforgettable memories.</p>
+            <p class="finale-msg" data-delay="4500">Like this the longest fay, may you have the longest life.</p>
+            <p class="finale-msg" data-delay="6500">May this year bring everything you dream of.</p>
+          </div>
+          <div class="finale-signature" id="finale-signature">
+            <p>With love and celebration,</p>
+            <p class="signature-name"> AMAN </p>
+          </div>
+        </div>
+        <button id="finale-restart-btn" class="btn-glow hidden" aria-label="Restart experience">🔄 Relive the Magic</button>
+      </div>
+    </div>
+
+    <!-- Notification toast -->
+    <div id="notification" class="notification hidden" role="alert" aria-live="polite"></div>
+
+    <!-- Easter egg triggers -->
+    <div id="easter-egg-moon" class="easter-egg hidden" aria-hidden="true">🌙</div>
+    <div id="secret-gift" class="secret-gift hidden" aria-label="Secret gift" tabindex="0" role="button">🎁</div>
+
+    <!-- Konami code indicator -->
+    <div id="konami-indicator" class="konami-indicator hidden" aria-hidden="true">🔥 KONAMI CODE ACTIVATED! 🔥</div>
+  </div>
+
+  <audio id="bg-music" loop preload="none" aria-hidden="true">
+    <source src="https://archive.org/download/jamendo-492370/01-1966366-lesfm-Happy%20Birthday%20on%20Piano.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
